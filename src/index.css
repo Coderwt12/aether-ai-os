@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-bg-primary: #05070A;
+  --color-bg-secondary: #0B1118;
+  --color-glass: rgba(255, 255, 255, 0.04);
+  --color-glass-hover: rgba(255, 255, 255, 0.08);
+  --color-border-custom: rgba(255, 255, 255, 0.10);
+  
+  --color-glow-primary: #00E5FF;
+  --color-glow-secondary: #6D5BFF;
+  --color-accent: #7CF7FF;
+  --color-danger: #FF4D67;
+  --color-success: #6DFF94;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05070A;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.4);
+}
+
+/* Base style resets */
+body {
+  background-color: #05070A;
+  color: #E2E8F0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+a, button, input, select, textarea, [role="button"] {
+  cursor: pointer;
+}
+
+/* Glow effects & animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.4), 0 0 20px rgba(0, 229, 255, 0.1);
+  }
+  50% {
+    text-shadow: 0 0 18px rgba(0, 229, 255, 0.7), 0 0 35px rgba(0, 229, 255, 0.3);
+  }
+}
+
+.glow-text {
+  color: #7CF7FF;
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* Premium Glassmorphism with Procedural Sandblasted Noise Overlay */
+.glass-panel {
+  background: rgba(11, 17, 24, 0.55);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+/* Pure CSS high-fidelity film/glass grain effect using inline SVG noise */
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.025;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 10;
+}
+
+.glass-panel-heavy {
+  background: rgba(5, 7, 10, 0.85);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(0, 229, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(0, 229, 255, 0.1);
+}
+
+.glass-panel-heavy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 10;
+}
+
+.border-glow {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+/* Grid overlay background with subtle scanlines */
+.grid-overlay {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+.grid-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Holographic sweep light lines */
+@keyframes grid-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.hologram-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 229, 255, 0.08) 50%,
+    transparent 100%
+  );
+  height: 20%;
+  pointer-events: none;
+  animation: grid-sweep 12s linear infinite;
+  z-index: 2;
+}
+
+/* Radar Sweep Keyframe */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep-effect {
+  transform-origin: center;
+  animation: radar-sweep 8s linear infinite;
+}
+
+/* Futuristic cyber brackets for section frames */
+.cyber-corners {
+  position: relative;
+}
+
+.cyber-corners::before, .cyber-corners::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: rgba(0, 229, 255, 0.4);
+  border-style: solid;
+  z-index: 5;
+}
+
+.cyber-corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.cyber-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Text glitched reveal styles */
+.text-glitch {
+  position: relative;
+}
+.text-glitch::before, .text-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.text-glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 #FF4D67;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+.text-glitch::after {
+  left: -2px;
+  text-shadow: -1px 0 #00E5FF;
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(15px, 9999px, 66px, 0); }
+  5% { clip: rect(34px, 9999px, 5px, 0); }
+  10% { clip: rect(82px, 9999px, 115px, 0); }
+  15% { clip: rect(43px, 9999px, 88px, 0); }
+  20% { clip: rect(110px, 9999px, 20px, 0); }
+  25% { clip: rect(15px, 9999px, 66px, 0); }
+  100% { clip: rect(15px, 9999px, 66px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(76px, 9999px, 116px, 0); }
+  5% { clip: rect(122px, 9999px, 8px, 0); }
+  10% { clip: rect(5px, 9999px, 90px, 0); }
+  15% { clip: rect(89px, 9999px, 134px, 0); }
+  20% { clip: rect(32px, 9999px, 55px, 0); }
+  25% { clip: rect(76px, 9999px, 116px, 0); }
+  100% { clip: rect(76px, 9999px, 116px, 0); }
+}

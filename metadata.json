@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Aether AI Command Center",
+  "description": "A premium, cinematic AI operating system featuring immersive 3D visuals, real-time mission control dashboards, and advanced neural core interfaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
